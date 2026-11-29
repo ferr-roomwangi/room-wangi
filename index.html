@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOM WANGI - by Riz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#050510;color:white;min-height:100vh}
+.top{height:280px;background:linear-gradient(to bottom, rgba(0,0,0,.1), #050510), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800') center/cover;text-align:center;padding-top:30px}
+.top h1{color:#00e5ff;font-size:38px;letter-spacing:8px;text-shadow:0 0 20px #00e5ff}
+.top p{color:#ff2d78;letter-spacing:5px;margin-top:5px}
+.card{max-width:420px;margin:-40px auto 20px;background:#0d0d22;border:1px solid #00e5ff55;border-radius:15px;padding:20px}
+.status{border:1px solid #00e5ff;padding:12px;border-radius:10px;display:flex;justify-content:space-between;color:#00e5ff;margin-bottom:15px}
+input{width:100%;background:#14142e;border:1px solid #2a2a5a;padding:15px;border-radius:10px;color:white;margin-bottom:12px;outline:none}
+.btn-masuk{width:100%;background:#00b8c9;color:#00e5ff;font-weight:bold;padding:15px;border:none;border-radius:10px;font-size:20px;letter-spacing:3px;cursor:pointer}
+.row{display:flex;gap:10px;margin-top:15px}
+.btn-wa{flex:1;background:#0a2a12;border:1px solid #25D366;color:#25D366;padding:12px;border-radius:10px;text-align:center;text-decoration:none;font-weight:bold}
+.btn-tg{flex:1;background:#0a1a2a;border:1px solid #0088cc;color:#0088cc;padding:12px;border-radius:10px;text-align:center;text-decoration:none;font-weight:bold}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.item{background:#14142e;border:1px solid #333;padding:15px;border-radius:12px;text-align:center;cursor:pointer}
+.item.active{border-color:#00e5ff;background:#1a1a3a}
+.item span{font-size:28px}
+.vip{border:1px solid #ffd700;background:#1a1500;padding:15px;border-radius:12px;margin-top:15px}
+.vip h3{color:#ffd700}
+.price{display:flex;justify-content:space-between;background:#14142e;padding:12px;border-radius:10px;margin-top:10px}
+.price b{color:#00e5ff}
+.buy{background:#ffd700;color:black;border:none;padding:8px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+.small{font-size:12px;color:#aaa;margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+<div class="top"><h1>ROOM WANGI</h1><p>by Riz</p></div>
+<div class="card">
+<div class="status"><span>● SERVER ONLINE</span><span>↻</span></div>
+<input id="user" placeholder="👤 USERNAME">
+<input id="pass" type="password" placeholder="🔒 PASSWORD">
+<button class="btn-masuk" onclick="login()">MASUK</button>
+<div class="row">
+<a class="btn-wa" href="https://wa.me/62882022181947">💬 WHATSAPP</a>
+<a class="btn-tg" href="https://wa.me/62882022181947">✈️ TELEGRAM</a>
+</div>
+<p class="small">Belum punya akun? Chat Admin di WA untuk daftar & beli VIP</p>
+</div>
+</div>
+
+<div id="homePage" class="hidden">
+<div style="max-width:420px;margin:auto;padding:20px">
+<div style="display:flex;justify-content:space-between"><div><h2 style="color:#00e5ff;letter-spacing:3px">ROOM WANGI</h2><p style="font-size:12px;color:#aaa" id="welcome">user • by Riz</p></div><button onclick="logout()" style="background:none;border:1px solid red;color:red;padding:8px;border-radius:8px">LOGOUT</button></div>
+<input placeholder="🎮 GAME ID / ROOM ID" style="margin-top:20px">
+<div style="background:#0d0d22;border:1px solid #7a2bff;padding:15px;border-radius:12px">
+<p style="color:#b366ff">👥 MODE MAIN</p>
+<div class="grid">
+<div class="item" onclick="pilih(this)">🗡️<br>SOLO</div>
+<div class="item" onclick="pilih(this)">⚔️<br>DUO</div>
+<div class="item" onclick="pilih(this)">🛡️<br>TRIO</div>
+<div class="item" onclick="pilih(this)">👑<br>PARTY</div>
+</div>
+<p class="small">Pilih 1 mode sebelum aktivasi room</p>
+</div>
+<div class="grid">
+<div class="item" style="border-color:#7a2bff">💨<br>ROOM WANGI</div>
+<div class="item" style="border-color:#ff2d78;color:#ff2d78">🛡️<br>BYPASS + BOT<br><small>VIP ONLY</small></div>
+<div class="item" style="border-color:#25D366">🌐<br>VPN SERVER ML</div>
+<div class="item">🔒<br>SECRET ROOM CODE<br><small>VIP ONLY</small></div>
+<div class="item">🕐<br>JAM SHOLAT</div>
+<div class="item" style="border-color:#ff2d78">💬<br>CHAT ADMIN</div>
+</div>
+
+<div class="vip">
+<h3>👑 HARGA VIP - ROOM WANGI</h3>
+<p style="font-size:13px;margin-top:5px">Free = Cuma bisa liat room. VIP = Bisa buka semua fitur!</p>
+<div class="price"><span>VIP 7 HARI<br><small>Full Akses</small></span><span><b>Rp 15.000</b><br><button class="buy" onclick="beli('VIP 7 HARI - Rp 15.000')">BUY</button></span></div>
+<div class="price"><span>VIP 30 HARI<br><small>Paling Laris!</small></span><span><b>Rp 30.000</b><br><button class="buy" onclick="beli('VIP 30 HARI - Rp 30.000')">BUY</button></span></div>
+<div class="price"><span>VIP PERMANEN<br><small>Selamanya</small></span><span><b>Rp 75.000</b><br><button class="buy" onclick="beli('VIP PERMANEN - Rp 75.000')">BUY</button></span></div>
+<p class="small">Klik BUY langsung ke WA Riz, kirim bukti transfer langsung aktif!</p>
+</div>
+
+<div class="row">
+<a class="btn-wa" href="https://wa.me/62882022181947">WHATSAPP</a>
+<a class="btn-tg" href="https://wa.me/62882022181947">TELEGRAM</a>
+</div>
+</div>
+</div>
+
+<script>
+function login(){
+let u=document.getElementById('user').value;
+if(u==""){alert("Isi username dulu bro!");return;}
+document.getElementById('welcome').innerText=u+" • by Riz";
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('homePage').classList.remove('hidden');
+}
+function logout(){
+document.getElementById('homePage').classList.add('hidden');
+document.getElementById('loginPage').classList.remove('hidden');
+}
+function pilih(el){
+document.querySelectorAll('.item').forEach(i=>i.classList.remove('active'));
+el.classList.add('active');
+}
+function beli(paket){
+window.open("https://wa.me/62882022181947?text=Halo Riz, mau beli "+encodeURIComponent(paket)+" ROOM WANGI");
+}
+</script>
+</body>
+</html>
